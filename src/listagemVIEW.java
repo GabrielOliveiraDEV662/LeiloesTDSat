@@ -18,6 +18,7 @@ public class listagemVIEW extends javax.swing.JFrame {
      */
     public listagemVIEW() {
         initComponents();
+        listaProdutos.setDefaultEditor(Object.class, null);
         listarProdutos();
     }
 
@@ -218,7 +219,10 @@ public class listagemVIEW extends javax.swing.JFrame {
                     listagem.get(i).getStatus()
                 });
             }
-        } catch (Exception e) {
+        } catch (java.sql.SQLException erro) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Não foi possível consultar os produtos. Verifique o banco uc11.",
+                    "Erro de consulta", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     
     }
