@@ -151,8 +151,14 @@ public class cadastroVIEW extends javax.swing.JFrame {
         ProdutosDAO produtodao = new ProdutosDAO();
         try {
             produtodao.cadastrarProduto(produto);
+            javax.swing.JOptionPane.showMessageDialog(this, "Produto cadastrado com sucesso!");
+            cadastroNome.setText("");
+            cadastroValor.setText("");
+            cadastroNome.requestFocusInWindow();
         } catch (java.sql.SQLException erro) {
-            erro.printStackTrace();
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Não foi possível cadastrar o produto. Verifique a conexão com o banco uc11.",
+                    "Erro de cadastro", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
         
     }//GEN-LAST:event_btnCadastrarActionPerformed
