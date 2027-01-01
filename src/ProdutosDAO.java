@@ -35,4 +35,33 @@ public class ProdutosDAO {
         }
         return produtos;
     }
+        public boolean venderProduto(int id) throws SQLException {
+        String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ? AND status = 'A Venda'";
+
+        try (Connection conn = new conectaDAO().connectDB();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, id);
+            return stmt.executeUpdate() == 1;
+        }
+    } 
+        public ArrayList<ProdutosDTO> listarProdutosVendidos() throws SQLException {
+                ArrayList<ProdutosDTO> produtos = new ArrayList<>();
+        String sql = "SELECT id, nome, valor, status FROM produtos WHERE status = 'Vendido' ORDER BY id";
+
+        try (Connection conn = new conectaDAO().connectDB();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                ProdutosDTO produto = new ProdutosDTO();
+                produto.setId(rs.getInt("id"));
+                produto.setNome(rs.getString("nome"));
+                produto.setValor(rs.getObject("valor", Integer.class));
+                produto.setStatus(rs.getString("status"));
+                produtos.add(produto);
+            }
+        }
+        return produtos;
+    }
 }
